@@ -29,7 +29,7 @@
   <a href="README_PL.md"><img alt="Polski" height="40" src="https://img.shields.io/badge/Polski-CDCFD4"></a>
 </p>
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](../../LICENSE) [![GitHub release](https://img.shields.io/github/v/release/HKUDS/DeepTutor?style=flat-square&color=brightgreen)](https://github.com/HKUDS/DeepTutor/releases) [![arXiv](https://img.shields.io/badge/arXiv-2604.26962-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2604.26962) [![Discord](https://img.shields.io/badge/Discord-Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/eRsjPgMU4t) [![Feishu](https://img.shields.io/badge/Feishu-Group-00D4AA?style=flat-square&logo=feishu&logoColor=white)](../../Communication.md) [![WeChat](https://img.shields.io/badge/WeChat-Group-07C160?style=flat-square&logo=wechat&logoColor=white)](https://github.com/HKUDS/DeepTutor/issues/78)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](../../LICENSE) [![GitHub release](https://img.shields.io/github/v/release/HKUDS/DeepTutor?style=flat-square&color=brightgreen)](https://github.com/HKUDS/DeepTutor/releases) [![arXiv](https://img.shields.io/badge/arXiv-2604.26962-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2604.26962) [![Discord](https://img.shields.io/badge/Discord-Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/eRsjPgMU4t) [![Feishu](https://img.shields.io/badge/Feishu-Group-00D4AA?style=flat-square&logo=feishu&logoColor=white)](../../assets/figs/community/feishu-group.png) [![WeChat](https://img.shields.io/badge/WeChat-Group-07C160?style=flat-square&logo=wechat&logoColor=white)](https://ucn26x8r4a7l.feishu.cn/wiki/DmEJwWEowimznCkcdeycLGhunCg?from=from_copylink)
 
 [Возможности](#-ключевые-возможности) · [Начать](#-начало-работы) · [Исследовать](#-обзор-deeptutor) · [CLI](#%EF%B8%8F-deeptutor-cli--интерфейс-для-агентов) · [Экосистема](#-экосистема--eduhub-и-сообщество-навыков) · [Сообщество](#-сообщество)
 
@@ -42,6 +42,49 @@
 <div align="center">
 <img src="../../assets/figs/web-dev/overview.png" alt="Главная страница DeepTutor и навигация по рабочему пространству" width="900">
 </div>
+
+### Спонсоры и партнёры
+
+#### Спонсоры
+
+<table>
+  <tr>
+    <td width="240" align="center" valign="middle">
+      <a href="https://modelgo.ai/?utm_source=deeptutor&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=deeptutor&amp;ad_group_id=readme">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../assets/figs/partners/modelgo-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="../../assets/figs/partners/modelgo.svg">
+          <img src="../../assets/figs/partners/modelgo.svg" alt="ModelGo" height="38">
+        </picture>
+      </a>
+    </td>
+    <td valign="middle">ModelGo — это платформа ИИ API, предоставляющая единый доступ к основным моделям, включая Claude, GPT, Gemini и DeepSeek (скидка 40% на v4.1 Flash). <a href="https://modelgo.ai/?utm_source=deeptutor&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=deeptutor&amp;ad_group_id=readme">Зарегистрируйтесь</a> и получите бонус до $25 при пополнении счёта.</td>
+  </tr>
+</table>
+
+#### Партнёры
+
+<p align="center">
+  <a href="https://modelscope.cn/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../../assets/figs/partners/modelscope-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="../../assets/figs/partners/modelscope.png">
+      <img src="../../assets/figs/partners/modelscope.png" alt="ModelScope" height="26">
+    </picture>
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.siliconflow.cn/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../../assets/figs/partners/siliconflow-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="../../assets/figs/partners/siliconflow.svg">
+      <img src="../../assets/figs/partners/siliconflow.svg" alt="SiliconFlow" height="26">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="#политика-в-отношении-спонсоров-и-партнёров">Почему я это вижу?</a>
+</p>
 
 ### 📰 Новости
 
@@ -68,6 +111,18 @@ DeepTutor — это агентная учебная рабочая среда, 
 
 Выберите способ установки, соответствующий тому, как вы хотите использовать DeepTutor. Установки через терминал используют один домашний каталог среды выполнения: приватные настройки хранятся в `data/user/settings/` в директории запуска либо в `DEEPTUTOR_HOME` / `deeptutor start --home`, если они заданы явно. После запуска приложения настройте провайдера и модель в разделах **Настройки → Провайдеры** и **Языковые модели**.
 
+### Поручите настройку вашему агенту
+
+Скопируйте этот промпт агенту с доступом к терминалу вашей установки DeepTutor, например Codex или Claude Code:
+
+```text
+Help me configure my existing DeepTutor installation: https://github.com/HKUDS/DeepTutor.
+First read SKILL.md and docs-for-dev/AGENT_SETUP.md in the matching checkout (or in that repository if no local source is available).
+Identify the installation, version, running instance, account, and runtime home. Reuse my environment and preserve existing files, settings, and pending drafts.
+Help me connect a provider and select a chat model; configure embedding, search, and other services only as needed. Ask for missing model choices or credential sources; do not ask me to paste API keys into chat or print them.
+Follow the guide and the installed CLI's --help to configure and verify this same instance. Finish with what changed, actual check results, and any remaining steps.
+```
+
 <details>
 <summary><b>Desktop — macOS и Windows (предварительная версия)</b></summary>
 
@@ -80,6 +135,7 @@ DeepTutor — это агентная учебная рабочая среда, 
 | **Mac с Apple Silicon** | `macos-arm64` | Откройте DMG и перетащите **Open DeepTutor** в **Applications**. |
 | **Mac с Intel** | `macos-x64` | Откройте DMG и перетащите **Open DeepTutor** в **Applications**. |
 | **Windows x64** | `windows-x64` | Запустите установочный `.exe` либо распакуйте переносимый ZIP и запустите `Open DeepTutor.exe`. |
+| **Linux x64** | `linux-x64` | Запустите `.AppImage` или установите пакет `.deb`. |
 
 Предварительные сборки Windows не подписаны и могут вызывать предупреждение SmartScreen. Сведения о подписании, локальных данных и сборке из исходного кода приведены в [руководстве по desktop](../../apps/desktop/README.md).
 
@@ -201,7 +257,7 @@ Chat — возможность по умолчанию и место, где н
 
 Переключаемые пользователем инструменты: `brainstorm`, `web_search`, `paper_search`, `zotero_search`, `reason` и `geogebra_analysis` — плюс `imagegen` и `videogen` после настройки соответствующей генеративной модели. Контекстные инструменты, такие как `rag`, `kb_files`, `knowledge_frontier`, `read_source`, `read_memory`, `write_memory`, `read_skill`, `load_tools`, `exec`, `web_fetch`, `ask_user`, `list_favorites`, `save_favorite`, `write_note`, `search_notes`, `question_bank`, `github`, `consult_subagent`, `workspace_list`, `workspace_read`, `workspace_search`, `workspace_present` и `workspace_export`, монтируются автоматически, когда ход имеет подходящий контекст.
 
-Контекст бывает двух видов: **постоянный контекст сессии** (возможность, рабочее пространство или курс, инструменты, базы знаний, персона, модель и состояние Reading / Mastery) сохраняется между ходами; **ссылки** (файлы, история чата, книги, разделы чтения, блокноты, выбранные записи банка вопросов, импортированные агенты) берутся из меню `+` по умолчанию для одного хода либо для каждого хода, если они закреплены. Кнопка голосового ввода только транскрибирует текущее сообщение.
+Контекст бывает двух видов: **постоянный контекст сессии** (возможность, рабочее пространство или курс, инструменты, базы знаний, персона, модель и поддерживаемая интенсивность рассуждений, состояние Reading / Mastery) сохраняется между ходами; **ссылки** (файлы, история чата, книги, разделы чтения, блокноты, выбранные записи банка вопросов, импортированные агенты) берутся из меню `+` по умолчанию для одного хода либо для каждого хода, если они закреплены. Кнопка голосового ввода только транскрибирует текущее сообщение.
 
 **Лимиты вывода при выдаче только рассуждений.** Общий агентный цикл делает одну повторную попытку, если внутренние рассуждения исчерпали бюджет вывода без ответа или вызова инструмента. Стратегия `prompt` по умолчанию сохраняет прежний бюджет. Чтобы сразу остановиться, задайте `strategy: stop` в разделе `capabilities.chat.reasoning_budget_recovery` файла `settings/agents.yaml` вашей среды выполнения. Явно увеличенный бюджет может помочь моделям, которым нужно больше места, но способен повысить задержку и расход ресурсов:
 
@@ -216,6 +272,8 @@ capabilities:
 ```
 
 Лимит восстановления должен превышать обычный лимит вывода и составлять не более 131072; выбирайте значение, поддерживаемое вашей моделью. Он применяется только к одному вызову восстановления, сохраняет существующие ограничения числа раундов и времени запросов и не меняет интенсивность рассуждений. Трассировка записывает стратегию, старый и новый лимиты, фактические бюджеты каждого вызова и суммарный расход. Усечённый видимый ответ продолжает дописываться обычным способом. В экспериментальной среде `typescript-native` явные стратегии `stop` и `increase_output_budget` до начала хода выбирают общий Python effects host с планировщиком TypeScript; результат сообщает причину такого выбора для совместимости.
+
+Сборщик истории Python также соблюдает план истории после её сжатия. Если целый сохранённый обмен сообщениями по-прежнему превышает этот бюджет, ход останавливается с `history_budget_exceeded` до генерации ответа. Сохранённые сообщения и пары вызовов инструментов и результатов остаются целыми; чтобы продолжить, начните новый разговор или сократите слишком объёмный предыдущий обмен. Этот лимит истории не равен полной ёмкости контекстного окна модели.
 
 При полном профиле Home держит **Chat**, **Ask Questions**, **Quiz**, **Visualize** и **Video Lesson** в одном клике; **Research** для отчётов с цитатами и **Solve** для пошаговых рассуждений находятся в разделе *Дополнительные возможности*. Выделите текст в ответе, чтобы открыть **Little Tutor** — отдельный поток в боковой панели, который остаётся вложенным в исходный разговор. После отправки как минимум трёх сообщений в левом поле при достатке места появляется отметка для каждого вопроса; наведите указатель для предварительного просмотра, нажмите для возврата к вопросу или используйте **Alt/Option + ↑/↓** для перехода между вопросами.
 
@@ -237,7 +295,7 @@ capabilities:
 <img src="../../assets/figs/web-dev/co-writer.png" alt="Страницы учебного блокнота" width="900">
 </div>
 
-Learning notebook, ранее Co-Writer, организует ваши тексты в страницы, вложенные страницы и блоки внутри активного рабочего пространства. Импортируйте документы Word, выстраивайте дерево страниц и вставляйте исходные записи из Favorites как подтверждающие материалы. Статус сохранения страниц всегда виден; их можно экспортировать в Markdown или Word, при этом интерактивное содержимое в Word становится статическим.
+Learning notebook, ранее Co-Writer, организует ваши тексты в страницы, вложенные страницы и блоки внутри активного рабочего пространства. Импортируйте документы Word, файлы Markdown или текст из PDF, выстраивайте дерево страниц и вставляйте исходные записи из Favorites как подтверждающие материалы. Статус сохранения страниц всегда виден; их можно экспортировать в Markdown или Word, при этом интерактивное содержимое в Word становится статическим.
 
 **Экспорт флэш-карточек в Anki.** Страницы блокнота могут содержать Flash Cards. На странице с карточками откройте меню страницы и выберите **Export flashcards (Anki)**. В очереди повторения блокнота выберите **Export all for Anki**. В Anki используйте **File → Import** и выберите скачанный файл `.txt`. Карточки попадут в колоду `DeepTutor::<note title>` с полями лицевой и обратной стороны, тегами и сохранёнными математическими формулами. Повторный импорт того же файла обновляет существующие карточки, а не дублирует их. Собственное расписание повторения DeepTutor не включается.
 
@@ -276,6 +334,8 @@ Learning — учебная область текущего рабочего п�
 
 Book превращает выбранные источники в интерактивную **живую книгу** — не статический PDF, а среду чтения, построенную из типизированных блоков. Книга может начинаться с баз знаний, Favorites, банков вопросов или истории чата; процесс создания предлагает план глав перед генерацией содержания, поэтому вы проверяете структуру вместо того, чтобы принимать слепой одноразовый результат.
 
+Если вы введёте только тему, Book использует общие знания настроенной модели. Чтобы включить актуальную информацию из интернета, сначала попросите Chat исследовать тему с помощью Web Search, а затем выберите этот разговор в качестве источника при создании книги. Book не запускает Web Search или Web Fetch автоматически при вводе темы.
+
 <p align="center">
 <img src="../../assets/figs/web-dev/book-quiz.png" alt="Блок викторины книги" width="31%">
 &nbsp;
@@ -284,7 +344,7 @@ Book превращает выбранные источники в интера�
 <img src="../../assets/figs/web-dev/book-widget.png" alt="Блок интерактивного виджета книги" width="31%">
 </p>
 
-Каждая глава компилируется в редактируемые типизированные блоки — текст, выноски, викторины, флэш-карточки, временные шкалы, код, рисунки, интерактивный HTML, анимации, концептуальные графы, углублённые рассуждения и пользовательские заметки — и имеет собственный Page Chat. Вставляйте, перемещайте, регенерируйте и переписывайте блоки или меняйте их тип; выделенные фрагменты попадают в раздел входящих учебных выдержек, где их можно проверить. Прогресс, закладки, попытки прохождения викторин, учебные выдержки и Page Chat остаются личными для каждого читателя, даже если администратор поделился книгой в режиме только для чтения или совместного редактирования; удалять общие книги по-прежнему может только администратор. Любую книгу можно экспортировать в Markdown, длительную компиляцию можно приостанавливать и возобновлять, `deeptutor book health` выявляет расхождения с источниками, а `deeptutor book refresh-fingerprints` обновляет исходный базовый отпечаток.
+Каждая глава компилируется в редактируемые типизированные блоки — текст, выноски, викторины, флэш-карточки, временные шкалы, код, рисунки, интерактивный HTML, анимации, концептуальные графы, углублённые рассуждения и пользовательские заметки — и имеет собственный Page Chat. Просматривайте и отменяйте правки глав или разделов; вставляйте, перемещайте, регенерируйте, переписывайте или меняйте блоки; выделенные фрагменты попадают в раздел входящих учебных выдержек. Прогресс, закладки, попытки прохождения викторин, учебные выдержки и Page Chat остаются личными для каждого читателя, даже если администратор поделился книгой в режиме только для чтения или совместного редактирования; удалять общие книги по-прежнему может только администратор. Любую книгу можно экспортировать в Markdown, длительную компиляцию можно приостанавливать и возобновлять, `deeptutor book health` выявляет расхождения с источниками, а `deeptutor book refresh-fingerprints` обновляет исходный базовый отпечаток.
 
 </details>
 
@@ -315,6 +375,8 @@ Resources — библиотека текущего рабочего прост�
 Встроенный движок LightRAG устанавливается командой `pip install 'deeptutor[rag-lightrag]'`. Это дополнение содержит поддерживаемый SDK LightRAG, но не устанавливает MinerU. Выбирайте MinerU отдельно в разделе Document Parsing и либо настройте его облачный режим, либо установите актуальный локальный CLI, если нужен структурированный разбор. MinerU принимает PDF, распространённые растровые изображения, DOCX, PPTX и XLSX; устаревшая команда `magic-pdf` по-прежнему работает только с PDF. Text-only и другие движки разбора не требуют MinerU.
 
 Нативные запросы LightRAG и инкрементальное индексирование требуют конфигурации встраивания, зафиксированной опубликованным индексом, включая модель, размерность и идентичность конечной точки. Если она меняется, восстановите исходную конфигурацию или пересоберите индекс с текущим встраиванием; индексы без зафиксированной идентичности встраивания требуют пересборки. Раздел сведений о базе знаний и представления версий индекса показывают рекомендации по восстановлению, а файлы остаются доступными для просмотра и скачивания.
+
+Векторы из HTTP-ответов встраивания, совместимых с OpenAI и содержащих явные индексы, возвращаются в порядок входных данных. Если пропущен только `index: 0` и каждый из остальных индексов встречается ровно один раз, DeepTutor восстанавливает пропущенное значение. При других пропусках, повторах или недопустимых индексах DeepTutor отклоняет ответ. В ответах без индексов сохраняется исходный порядок векторов. Если шлюз ранее возвращал индексированные векторы в изменённом порядке, пересоберите затронутые индексы, чтобы заменить прежние связи между текстами и векторами. Существующие файлы индексов сохраняются.
 
 **Оценка базы знаний.** Когда доступны несколько движков, вопрос «какой из них лучше ищет в этих материалах?» требует практической проверки — для этого есть `deeptutor kb eval`. Подготовьте набор вопросов и ответов (по одному объекту JSON на строку: `query` и отрывки `gold`, которые должен возвращать идеальный поиск), затем оцените KB командой `deeptutor kb eval <name> --dataset qa.jsonl --top-k 5 [--mode hybrid] [--save baseline.json]`. Поиск для каждого примера выполняется тем же способом, что и в ходе чата; ранжированные цитаты сопоставляются с эталонными отрывками по точному тексту или лексическому пересечению (пороги настраиваются через `--min-ratio`; семантическая эквивалентность не оценивается), а результат содержит **Recall@k / Precision@k / nDCG@k / MRR / MAP / Hit@k**. Метрики — чистые функции от ранжирования; никакая модель не оценивает результат. Сравнивайте сохранённые отчёты командой `deeptutor kb eval-diff baseline.json candidate.json`, чтобы увидеть изменения по каждой метрике и каждому примеру. Используйте `--rewrite off` или `--rewrite standalone` с `kb eval`, чтобы сравнить исходные и переписанные запросы; отчёты сохраняют сведения о переписывании запросов. Примеры, в которых поиск завершился ошибкой (отсутствующий индекс, неверные учётные данные), не получают оценки и указываются отдельно, не снижая средние значения. PageIndex использует рассуждение для поиска и не возвращает ранжированные фрагменты, поэтому исключён.
 
@@ -383,7 +445,7 @@ Partners принадлежат учётной записи, а не отдел�
 <img src="../../assets/figs/web-dev/agents.png" alt="Рабочее пространство «Мои агенты» DeepTutor" width="900">
 </div>
 
-**Подключите живого агента** — Claude Code, Codex, Grok CLI, Antigravity, Kimi, opencode, MiMo Code, Hermes Agent, OpenClaw, DeepSeek Harness или Partner — и обращайтесь к нему из хода Chat. DeepTutor запускает выбранного агента и транслирует его работу в панель Activity через `consult_subagent`; чип Agent или `@` сохраняет подключение привязанным к сессии. Локальные агентные среды используют собственную аутентификацию, рабочую директорию и хранилище сессий.
+**Подключите живого агента** — Claude Code, Codex, Grok CLI, Antigravity, Kimi, opencode, MiMo Code, Hermes Agent, OpenClaw, DeepSeek Harness, настроенного агента ACP или Partner — и обращайтесь к нему из хода Chat. DeepTutor запускает выбранного агента и транслирует его работу в панель Activity через `consult_subagent`; чип Agent или `@` сохраняет подключение привязанным к сессии. Локальные агентные среды используют собственную аутентификацию, рабочую директорию и хранилище сессий.
 
 **Импортируйте прошлые разговоры** из ChatGPT, Claude Code и Codex как доступные для поиска и возобновления ссылки. ChatGPT использует официальный экспорт `conversations.json`; история Claude выбирается по проекту или рабочей директории, а история Codex — по дате. Ссылайтесь на импортированный разговор через `+` → Мои Агенты, не превращая его в собственный голос DeepTutor.
 
@@ -543,7 +605,7 @@ SID=$(deeptutor run deep_research "Survey 2026 papers on RAG" \
 deeptutor run deep_question "Quiz me on that survey" --session "$SID" --format json
 ```
 
-В репозитории есть корневой [`SKILL.md`](../../SKILL.md) — краткое руководство для агента по работе с CLI. Явно попросите агента прочитать его; [руководство по настройке с помощью агента](../../docs-for-dev/AGENT_SETUP.md) описывает установку и конфигурацию. Также можно обернуть `deeptutor run` как инструмент в цикл LangChain / AutoGen. Полные рецепты: [Agent Handoff](https://deeptutor.info/docs/cli/agent-handoff/).
+В репозитории есть корневой [`SKILL.md`](../../SKILL.md) — краткое руководство для агента по работе с CLI. Явно попросите агента прочитать его; [руководство по настройке с помощью агента](../../docs-for-dev/AGENT_SETUP.md) описывает установку и конфигурацию. Также можно обернуть `deeptutor run` как инструмент в цикл LangChain / AutoGen. Полные рецепты: [Agent Handoff](https://deeptutor.info/docs/developers/guides/agent-handoff/).
 
 </details>
 
@@ -571,7 +633,7 @@ JSON-значением `true`. Для анимационных блоков к�
 
 Проверка добавляет вызовы зрительной модели и может добавлять вызовы исправления и повторные отрисовки, увеличивая
 стоимость и задержку. Используется существующий лимит в четыре повторные попытки, с 120-секундным
-тайм-аутом проверки и 180-секундным тайм-аутом исправления. Если кадры недоступны или
+тайм-аутом проверки. По умолчанию на каждую попытку исправления отводится 180 секунд. В настройках Math Animator можно задать тайм-аут от 1 до 3600 секунд. Если кадры недоступны или
 настроенная модель проверки не может анализировать изображения, проверка пропускается с итоговым сообщением.
 Неудачная проверка после всех повторных попыток возвращает лучшую доступную отрисовку и её
 неуспешный результат проверки; тайм-аут проверки следует существующему пути ошибки/повторной попытки отрисовки.
@@ -598,7 +660,7 @@ JSON-значением `true`. Для анимационных блоков к�
 | `deeptutor chat` | Интерактивный REPL с управлением возможностями, инструментами, KB, блокнотами и историей |
 | `deeptutor partner list/create/start/stop` | Управление партнёрами, подключёнными к IM |
 | `deeptutor kb list/info/create/connect-kiwix/add/search/eval/eval-diff/set-default/delete/list-sources/sync` | Управление базами знаний, подключение архивов Kiwix, оценка и сравнение запусков поиска и синхронизация зарегистрированных источников GitHub/Web (с командами добавления/удаления источников) |
-| `deeptutor skill search/install/list/remove/login/logout/publish/update` | Управление навыками, установка из хабов и публикация своих (`eduhub:<slug>` по умолчанию, см. Ecosystem) |
+| `deeptutor skill search/install/list/remove` | Управление навыками и установка из хабов (`eduhub:<slug>` по умолчанию, см. Ecosystem) |
 | `deeptutor memory show/clear` | Просмотр документов памяти L2/L3 или очистка памяти L1/всей памяти |
 | `deeptutor session list/show/open/rename/delete` | Управление общими сессиями |
 | `deeptutor notebook list/create/show/add-md/replace-md/remove-record` | Управление блокнотами из файлов Markdown |
@@ -660,33 +722,38 @@ deeptutor chat                              # restart the CLI; use start for an 
 
 </details>
 
+### Плагин для агента
+
+Codex может установить [`plugins/deeptutor`](../../plugins/deeptutor) из [маркетплейса плагинов](../../.agents/plugins/marketplace.json). Плагин включает [навык CLI](../../SKILL.md) под именем `deeptutor-cli` и добавляет
+`deeptutor-setup` (на основе [AGENT_SETUP.md](../../docs-for-dev/AGENT_SETUP.md)) и `deeptutor-knowledge-bases`.
+
 ## 🧩 Экосистема — EduHub и Сообщество Навыков
 
-Навыки DeepTutor используют открытый формат **Agent-Skills** — папку с плейбуком `SKILL.md` (YAML frontmatter + Markdown) и необязательными справочными файлами. В нём нет ничего специфичного для DeepTutor, поэтому любой реестр, поддерживающий этот формат, становится источником для вашей библиотеки. DeepTutor поставляется с **[EduHub](https://eduhub.deeptutor.info/)** — нашим собственным образовательным реестром навыков — встроенным в качестве хаба по умолчанию.
+Навыки DeepTutor используют открытый формат **Agent-Skills** — папку с плейбуком `SKILL.md` (YAML frontmatter + Markdown) и необязательными справочными файлами. В нём нет ничего специфичного для DeepTutor, поэтому любой реестр, поддерживающий этот формат, становится источником для вашей библиотеки. DeepTutor поставляется с **[EduHub](https://deeptutor.info/eduhub/)** — нашим собственным образовательным реестром навыков — встроенным в качестве хаба по умолчанию.
 
 <details>
 <summary><b>EduHub — экосистема навыков DeepTutor</b></summary>
 
-[**EduHub**](https://eduhub.deeptutor.info/) — это хаб сообщества, запущенный DeepTutor для обмена обучающими навыками агентов — сократовскими репетиторами, создателями флэш-карточек, средствами обратной связи по эссе, планами экзаменов, объяснениями концепций и многим другим. Он встроен в DeepTutor, поэтому настраивать ничего не нужно: простой слаг или префикс `eduhub:` разрешается в него.
+[**EduHub**](https://deeptutor.info/eduhub/) — это хаб сообщества, запущенный DeepTutor для обмена обучающими навыками агентов — сократовскими репетиторами, создателями флэш-карточек, средствами обратной связи по эссе, планами экзаменов, объяснениями концепций и многим другим. Он встроен в DeepTutor, поэтому настраивать ничего не нужно: простой слаг или префикс `eduhub:` разрешается в него.
 
 **Найти и установить** — в браузере откройте **Персонализация → Skills → Import from EduHub** для просмотра каталога и загрузки навыка прямо в вашу библиотеку. Из терминала:
 
 ```bash
 deeptutor skill search "socratic tutor"               # search EduHub (the default hub)
 deeptutor skill install socratic-tutor                # fetch → verify → register
-deeptutor skill install eduhub:socratic-tutor@1.2.0   # pin a hub and a version
+deeptutor skill install eduhub:socratic-tutor@1.0.1   # pin a hub and a version
 deeptutor skill list                                  # local skills with their hub provenance
 ```
 
-**Опубликуйте свой** — упакуйте `SKILL.md` и поделитесь им с сообществом:
+**Опубликуйте свой** — откройте pull request, добавляющий папку навыка; страница [Contribute](https://deeptutor.info/contribute/) проведёт вас (или вашего агента) по шагам:
 
-```bash
-deeptutor skill login                                 # browser sign-in to EduHub
-deeptutor skill publish ./my-skill                    # interactive: pick a track + tags, then upload
-deeptutor skill update                                # roll back or release a new version
+```text
+eduhub/skills/<github-username>/<skill-name>/
+├── SKILL.md        # the skill (Agent Skills format; name = folder name)
+└── eduhub.json     # catalog card: owner, category, version, license
 ```
 
-EduHub также является отдельным, совместимым с ClawHub реестром, поэтому агенты, отличные от DeepTutor (Claude Code, Codex, …), могут использовать его напрямую через CLI `eduhub` — `npx eduhub install socratic-tutor`.
+Каждая загрузка из EduHub распаковывается в стандартную папку Agent Skills, поэтому агенты, отличные от DeepTutor (Claude Code, Codex, …), могут использовать её как есть — а навык, написанный для них, можно отправить без изменений.
 
 </details>
 
@@ -697,7 +764,7 @@ EduHub также является отдельным, совместимым с
 
 - сначала проверяется **вердикт безопасности** реестра — отмеченные пакеты отклоняются, если вы не передали `--allow-unverified`;
 - архивы извлекаются безопасно с проверками обхода путей, числа записей, размера, коэффициента сжатия, суффиксов и символических ссылок; биты исполнения снимаются, а файлы без расширения остаются разрешёнными;
-- frontmatter нормализуется по схеме DeepTutor, и `always:` **удаляется**, поэтому загруженный навык никогда не может принудительно добавить себя в каждый системный промпт;
+- frontmatter нормализуется к формату [Agent Skills](https://agentskills.io/specification), а флаг постоянной вставки **удаляется**, поэтому загруженный навык никогда не может принудительно добавить себя в каждый системный промпт;
 - происхождение — хаб, версия, вердикт и время установки — записывается в `.hub-lock.json` для аудитов и обновлений.
 
 В многопользовательских развёртываниях импорт через браузер попадает в слой навыков аутентифицированного пользователя, тогда как установки через CLI и консоль администратора направляются в рабочее пространство владельца/администратора; навыки администратора остаются скрытыми и доступными обычным пользователям только для чтения, пока не выдан грант.
@@ -722,21 +789,9 @@ deeptutor skill install clawhub:udiedrichsen/stock-analysis
 
 </details>
 
-## 🤝 Партнёры по открытому коду
+## Политика в отношении спонсоров и партнёров
 
-<p align="center">
-  <a href="https://github.com/VectifyAI/PageIndex" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="../../assets/figs/partners/pageindex-mark-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="../../assets/figs/partners/pageindex-mark.svg">
-      <img src="../../assets/figs/partners/pageindex-mark.svg" alt="PageIndex" height="38">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  Используйте код: <b><code>DEEPTUTOR20</code></b> — скидка $20 на первую <a href="https://developer.pageindex.ai/">подписку PageIndex</a>!
-</p>
+Мы надеемся, что DeepTutor сможет развиваться независимо, свободно и эффективно, и наши спонсоры делают это возможным. Мы приветствуем спонсорство в любой форме и предлагаем спонсорам любую доступную видимость и поддержку. Мы также рады партнёрам по открытому коду. Через сотрудничество и обсуждения с open-source сообществом мы надеемся и дальше находить ценные направления развития и вместе строить полезную экосистему. Материалы, предоставленные спонсорами или партнёрами, всегда чётко помечены соответствующим образом.
 
 ## 🌐 Сообщество
 
@@ -747,6 +802,17 @@ deeptutor skill install clawhub:udiedrichsen/stock-analysis
     <td align="center"><a href="https://github.com/pancacake"><img src="https://avatars.githubusercontent.com/u/150592536?v=4&s=80" width="80" height="80" alt="Bingxi Zhao"><br><strong>Bingxi Zhao</strong></a></td>
     <td align="center"><a href="https://github.com/TyrionH-is-coding"><img src="https://avatars.githubusercontent.com/u/275607548?v=4&s=80" width="80" height="80" alt="Xingyu Hou"><br><strong>Xingyu Hou</strong></a></td>
     <td align="center"><a href="https://github.com/zzhtx258"><img src="https://avatars.githubusercontent.com/u/175302980?v=4&s=80" width="80" height="80" alt="Jiahao Zhang"><br><strong>Jiahao Zhang</strong></a></td>
+    <td align="center"><a href="https://github.com/ZQR1101"><img src="https://avatars.githubusercontent.com/u/278034003?v=4&s=80" width="80" height="80" alt="ZQR1101"><br><strong>ZQR1101</strong></a></td>
+    <td align="center"><a href="https://github.com/zszz3"><img src="https://avatars.githubusercontent.com/u/91608029?v=4&s=80" width="80" height="80" alt="zszz3"><br><strong>zszz3</strong></a></td>
+    <td align="center"><a href="https://github.com/AleFlyX"><img src="https://avatars.githubusercontent.com/u/167876494?v=4&s=80" width="80" height="80" alt="AleFlyX"><br><strong>AleFlyX</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/Qiuner"><img src="https://avatars.githubusercontent.com/u/149919158?v=4&s=80" width="80" height="80" alt="Qiuner"><br><strong>Qiuner</strong></a></td>
+    <td align="center"><a href="https://github.com/OrdoAbChao7"><img src="https://avatars.githubusercontent.com/u/58732249?v=4&s=80" width="80" height="80" alt="OrdoAbChao7"><br><strong>OrdoAbChao7</strong></a></td>
+    <td align="center"><a href="https://github.com/JinhangHE126"><img src="https://avatars.githubusercontent.com/u/92627816?v=4&s=80" width="80" height="80" alt="JinhangHE126"><br><strong>JinhangHE126</strong></a></td>
+    <td align="center"><a href="https://github.com/panghufattiger996-maker"><img src="https://avatars.githubusercontent.com/u/273328597?v=4&s=80" width="80" height="80" alt="panghufattiger996-maker"><br><strong>panghufattiger996-maker</strong></a></td>
+    <td align="center"><a href="https://github.com/LIziak112"><img src="https://avatars.githubusercontent.com/u/129184753?v=4&s=80" width="80" height="80" alt="LIziak112"><br><strong>LIziak112</strong></a></td>
+    <td align="center"><a href="https://github.com/Frant1cc"><img src="https://avatars.githubusercontent.com/u/159453313?v=4&s=80" width="80" height="80" alt="Frant1cc"><br><strong>Frant1cc</strong></a></td>
   </tr>
 </table>
 

@@ -80,10 +80,13 @@ class EmbeddingClient:
         if delay <= 0:
             return
         async with EmbeddingClient._hold_spacing_lock():
-            remaining = delay - (monotonic() - EmbeddingClient._last_request_monotonic)
-            if remaining > 0:
-                await asyncio.sleep(remaining)
-            EmbeddingClient._last_request_monotonic = monotonic()
+            # The event loop can wake us one clock tick early on Windows.
+            last = EmbeddingClient._last_request_monotonic
+            now = monotonic()
+            while now - last < delay:
+                await asyncio.sleep(delay - (now - last))
+                now = monotonic()
+            EmbeddingClient._last_request_monotonic = now
 
     def __init__(self, config: Optional[EmbeddingConfig] = None):
         self.config = config or get_embedding_config()
@@ -239,6 +242,7 @@ class EmbeddingClient:
 
         ``contents`` uses the same simple contract as ``EmbeddingRequest``:
         ``[{"text": "..."}, {"image": "data:...|url"}, {"video": "..."}]``.
+        All batches in one call must return the same vector dimension.
         """
         if not contents:
             return []
@@ -252,6 +256,7 @@ class EmbeddingClient:
         batch_size = max(1, min(self.config.batch_size, provider_max))
         all_embeddings: List[List[float]] = []
         total_batches = (len(contents) + batch_size - 1) // batch_size
+        expected_dim: int | None = None
 
         for i, start in enumerate(range(0, len(contents), batch_size)):
             batch = contents[start : start + batch_size]
@@ -273,6 +278,17 @@ class EmbeddingClient:
                 total_batches=total_batches,
                 start_index=start,
             )
+            batch_dim = len(validated[0]) if validated else 0
+            if expected_dim is None:
+                expected_dim = batch_dim
+            elif batch_dim != expected_dim:
+                raise ValueError(
+                    "Embedding provider returned inconsistent vector dimensions "
+                    f"across batches (binding={self.config.binding}, "
+                    f"model={self.config.model}): expected {expected_dim}, "
+                    f"got {batch_dim} in batch {i + 1}/{total_batches}. "
+                    "Use a single embedding model/dimension and re-index the knowledge base."
+                )
             all_embeddings.extend(validated)
 
             if progress_callback:

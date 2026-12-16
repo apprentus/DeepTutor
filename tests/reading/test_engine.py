@@ -30,12 +30,14 @@ from deeptutor.reading import (
     verify_quote,
 )
 from deeptutor.reading.extract import (
+    SECTION_HARD_CHARS,
     SECTION_TARGET_CHARS,
     extract_material,
     first_line_label,
     split_into_sections,
+    split_markdown_by_headings,
 )
-from deeptutor.reading.models import parse_text_selectors
+from deeptutor.reading.models import MAX_TEXT_SELECTOR_CHARS, parse_text_selectors
 from deeptutor.reading.search import normalise, search_units, terms_of
 from deeptutor.utils.document_images import MAX_INLINE_IMAGE_EDGE
 from tests.docx_math_fixture import (
@@ -419,6 +421,67 @@ def test_empty_and_unreadable_sources_raise_reading_error(tmp_path: Path) -> Non
         extract_material(blank)
 
 
+def _fence_lines(unit: str) -> int:
+    return sum(1 for line in unit.splitlines() if line.lstrip().startswith("```"))
+
+
+def test_markdown_sections_never_cut_a_fenced_block_at_a_blank_line() -> None:
+    prose = "Attention weights come from queries and keys. " * 50
+    code = "\n\n".join(f"def step_{i}(x):\n    return x + {i}" for i in range(30))
+    markdown = (
+        "# Intro\n\nHello.\n\n## Example\n\n"
+        f"{prose}\n\n```python\n{code}\n```\n\nAfter the code.\n\n## End\n\nBye."
+    )
+
+    units, _ = split_markdown_by_headings(markdown)
+
+    code_units = [unit for unit in units if "def step_" in unit]
+    assert len(code_units) == 1
+    assert code + "\n```" in code_units[0]
+    assert all(_fence_lines(unit) % 2 == 0 for unit in units)
+    assert any(unit.startswith("After the code.") for unit in units)
+
+
+def test_markdown_sections_reopen_an_oversized_fence_in_every_piece() -> None:
+    code = "\n".join(f"    value_{i} = compute({i})  # step" for i in range(200))
+    markdown = f"# A\n\nIntro.\n\n## B\n\n~~~~python\n{code}\n~~~~\n\nTail prose.\n\n## C\n\nEnd."
+
+    units, _ = split_markdown_by_headings(markdown)
+
+    code_units = [unit for unit in units if "compute(" in unit]
+    assert len(code_units) > 1
+    for unit in code_units:
+        body = unit.removeprefix("## B\n\n")
+        assert body.startswith("~~~~python\n") and body.endswith("\n~~~~")
+        assert len(body) <= SECTION_HARD_CHARS
+    pieces = [
+        unit.removeprefix("## B\n\n")[len("~~~~python\n") : -len("\n~~~~")] for unit in code_units
+    ]
+    assert "\n".join(pieces) == code
+
+
+def test_markdown_splits_minified_code_within_the_unit_budget() -> None:
+    code = "x" * (2 * SECTION_HARD_CHARS + 1)
+    markdown = f"Intro\n\n```js\n{code}\n```\n\nAfter."
+    units, _ = split_markdown_by_headings(markdown)
+    assert all(len(unit) <= SECTION_HARD_CHARS for unit in units)
+    assert all(_fence_lines(unit) in (0, 2) for unit in units)
+    assert (
+        "".join(unit.split("```js\n")[1].split("\n```")[0] for unit in units if "```js" in unit)
+        == code
+    )
+    assert units[-1].endswith("After.")
+
+
+def test_fence_lines_do_not_join_plain_text_or_an_unclosed_fence() -> None:
+    paragraphs = "\n\n".join(["Plain prose after a stray fence line. " * 20] * 6)
+    text = f"```\n{paragraphs}"
+
+    # Plain text and a fence that never closes keep their paragraph cuts.
+    assert len(split_into_sections(text + "\n```")) > 1
+    assert split_into_sections(text, markdown=True) == split_into_sections(text)
+
+
 def test_a_single_enormous_line_is_still_split(tmp_path: Path) -> None:
     path = tmp_path / "minified.txt"
     path.write_text("x" * (SECTION_TARGET_CHARS * 4), encoding="utf-8")
@@ -433,6 +496,11 @@ def test_first_line_label_prefers_a_markdown_heading() -> None:
     assert first_line_label("## Attention\n\nbody text") == "Attention"
     assert first_line_label("plain first line\nsecond") == "plain first line"
     assert first_line_label("\n\n") == ""
+
+
+def test_first_line_label_keeps_a_trailing_hash_in_the_title() -> None:
+    assert first_line_label("# Intro to C#\nbody") == "Intro to C#"
+    assert first_line_label("## Closed heading ##\nbody") == "Closed heading"
 
 
 # ---------------------------------------------------------------------------
@@ -883,6 +951,120 @@ def test_quote_and_position_selectors_must_identify_the_same_text(
         )
 
 
+def _markdown_store(store: ReadingStore, unit: str) -> str:
+    store.ingest_units(
+        "abcdef0123456789",
+        filename="notes.md",
+        units=[unit],
+        content_format="web_markdown",
+    )
+    return "abcdef0123456789"
+
+
+def test_markdown_positions_are_measured_against_the_rendered_text(
+    store: ReadingStore,
+) -> None:
+    material_id = _markdown_store(
+        store, "A **bold** claim and $x^2$ growth, then a plain tail word."
+    )
+    # What the browser shows, and what rangeToSelector measures against.
+    rendered = "A bold claim and x² growth, then a plain tail word."
+    start = rendered.index("plain tail")
+
+    saved = store.save_annotation(
+        material_id,
+        Annotation(
+            annotation_id="",
+            locator=1,
+            selectors=(
+                TextQuoteSelector(
+                    exact="plain tail",
+                    prefix="then a ",
+                    suffix=" word",
+                ),
+                TextPositionSelector(start=start, end=start + len("plain tail")),
+            ),
+        ),
+    )
+
+    assert saved.quote == "plain tail"
+    assert [selector.to_dict() for selector in store.annotations(material_id)[0].selectors] == [
+        {
+            "type": "TextQuoteSelector",
+            "exact": "plain tail",
+            "prefix": "then a ",
+            "suffix": " word",
+        },
+        {"type": "TextPositionSelector", "start": start, "end": start + len("plain tail")},
+    ]
+
+
+def test_markdown_quote_crossing_inline_formatting_is_stored_verbatim(
+    store: ReadingStore,
+) -> None:
+    # "Some bold text" is the rendered wording of "Some **bold** text" — it
+    # cannot occur in the raw unit, yet it is exactly what the reader selected.
+    material_id = _markdown_store(store, "Some **bold** text follows.")
+
+    saved = store.save_annotation(
+        material_id,
+        Annotation(
+            annotation_id="",
+            locator=1,
+            selectors=(
+                TextQuoteSelector(exact="Some bold text", suffix=" follows"),
+                TextPositionSelector(start=0, end=len("Some bold text")),
+            ),
+        ),
+    )
+
+    assert saved.quote == "Some bold text"
+    stored_quote = next(
+        selector
+        for selector in store.annotations(material_id)[0].selectors
+        if isinstance(selector, TextQuoteSelector)
+    )
+    assert stored_quote.exact == "Some bold text"
+
+
+def test_markdown_position_selector_without_quote_keeps_the_client_quote(
+    store: ReadingStore,
+) -> None:
+    material_id = _markdown_store(
+        store, "A **bold** claim and $x^2$ growth, then a plain tail word."
+    )
+    rendered = "A bold claim and x² growth, then a plain tail word."
+    start = rendered.index("plain tail")
+
+    saved = store.save_annotation(
+        material_id,
+        Annotation(
+            annotation_id="",
+            locator=1,
+            quote="plain tail",
+            selectors=(TextPositionSelector(start=start, end=start + len("plain tail")),),
+        ),
+    )
+
+    assert saved.quote == "plain tail"
+
+
+def test_markdown_position_selector_span_ceiling_still_applies(
+    store: ReadingStore,
+) -> None:
+    material_id = _markdown_store(store, "A plain unit of markdown text.")
+
+    with pytest.raises(ReadingError, match="too long"):
+        store.save_annotation(
+            material_id,
+            Annotation(
+                annotation_id="",
+                locator=1,
+                selectors=(TextPositionSelector(start=0, end=MAX_TEXT_SELECTOR_CHARS + 1),),
+            ),
+        )
+
+
 def test_saving_the_same_id_updates_in_place_and_keeps_created_at(
     store: ReadingStore, pdf_path: Path
 ) -> None:
@@ -1289,3 +1471,61 @@ def test_state_written_before_the_split_is_still_read(store: ReadingStore, pdf_p
 
     notes = sorted(row.note for row in store.annotations(manifest.material_id))
     assert notes == ["written after the split", "written by the old reader"]
+
+
+@pytest.mark.parametrize("with_selector", [False, True])
+def test_markdown_annotations_reject_fabricated_quotes(
+    store: ReadingStore, with_selector: bool
+) -> None:
+    material_id = _markdown_store(store, "Some **bold** text follows.")
+    selectors = (TextPositionSelector(start=0, end=22),)
+    if with_selector:
+        selectors = (TextQuoteSelector(exact="quantum flux capacitor"), *selectors)
+    with pytest.raises(ReadingError, match="reading unit"):
+        store.save_annotation(
+            material_id,
+            Annotation(
+                annotation_id="",
+                locator=1,
+                quote="quantum flux capacitor",
+                selectors=selectors,
+            ),
+        )
+    assert store.annotations(material_id) == []
+
+
+def test_markdown_annotation_context_is_checked_against_rendered_source(
+    store: ReadingStore,
+) -> None:
+    material_id = _markdown_store(store, "A **bold** phrase follows.")
+    with pytest.raises(ReadingError, match="reading unit"):
+        store.save_annotation(
+            material_id,
+            Annotation(
+                annotation_id="",
+                locator=1,
+                selectors=(TextQuoteSelector(exact="bold phrase", prefix="Invented "),),
+            ),
+        )
+    saved = store.save_annotation(
+        material_id,
+        Annotation(
+            annotation_id="",
+            locator=1,
+            selectors=(TextQuoteSelector(exact="bold phrase", prefix="A ", suffix=" follows"),),
+        ),
+    )
+    assert saved.quote == "bold phrase"
+
+
+def test_markdown_position_only_requires_a_grounded_quote(store: ReadingStore) -> None:
+    material_id = _markdown_store(store, "Some **bold** text follows.")
+    with pytest.raises(ReadingError, match="require a quote"):
+        store.save_annotation(
+            material_id,
+            Annotation(
+                annotation_id="",
+                locator=1,
+                selectors=(TextPositionSelector(start=0, end=3),),
+            ),
+        )
